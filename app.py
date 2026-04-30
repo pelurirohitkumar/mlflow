@@ -1,9 +1,8 @@
-# Wine Quality MLflow Experiment with 2 Models
+# Wine Quality MLflow Experiment with 2 Models (FINAL)
 
 import warnings
 import sys
 import logging
-from urllib.parse import urlparse
 
 import pandas as pd
 import numpy as np
@@ -15,6 +14,13 @@ from sklearn.ensemble import RandomForestRegressor
 
 import mlflow
 import mlflow.sklearn
+import dagshub
+
+
+# -------------------------------
+# 🔹 Initialize DagsHub (IMPORTANT)
+# -------------------------------
+dagshub.init(repo_owner='pelurirohitkumar', repo_name='mlflow', mlflow=True)
 
 
 logging.basicConfig(level=logging.WARN)
@@ -34,11 +40,6 @@ def eval_metrics(actual, pred):
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
     np.random.seed(40)
-
-    # -------------------------------
-    # 🔹 Set DagsHub MLflow tracking
-    # -------------------------------
-    mlflow.set_tracking_uri("https://dagshub.com/pelurirohitkumar/mlflow.mlflow")
 
     # -------------------------------
     # 🔹 Load dataset
